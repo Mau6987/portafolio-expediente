@@ -64,7 +64,7 @@ export function PaginaExpediente({ idioma, ruta }: { idioma: Idioma; ruta: strin
                 ))}
               </dl>
               <div className={s.botones}>
-                <a href={contacto.cv} download className={s.botonTinta}>
+                <a href={contacto.cv} download="CV_Mauricio_Arcani.pdf" className={s.botonTinta}>
                   {t.nav.cv} ↓
                 </a>
                 <a href={contacto.github} className={s.botonLinea}>
