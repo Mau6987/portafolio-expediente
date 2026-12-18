@@ -5,7 +5,7 @@ import { useCotizador } from '@/components/useCotizador'
 import { contacto, textos, type Idioma } from '@/lib/contenido'
 import s from './expediente.module.css'
 
-export function CotizadorOrden({ idioma }: { idioma: Idioma }) {
+export function CotizadorOrden({ idioma, numero }: { idioma: Idioma; numero: number }) {
   const t = textos[idioma].cotizador
   const c = useCotizador(idioma)
   // La casilla se marca un instante antes de pasar a la siguiente pregunta.
@@ -25,7 +25,7 @@ export function CotizadorOrden({ idioma }: { idioma: Idioma }) {
     <section id="cotizar" className={`${s.seccion} ${s.cotizador}`} aria-labelledby="titulo-cotizar">
       <div className={s.cotizadorIntro}>
         <h2 id="titulo-cotizar" className={s.titulo}>
-          {t.titulo}
+          <span className={s.parrafo}>§{numero}</span> {t.titulo}
         </h2>
         <p className={s.intro}>{t.intro}</p>
         <p className={s.intro}>

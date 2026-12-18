@@ -1,18 +1,24 @@
 import Image from 'next/image'
 import { Revelar } from '@/components/Revelar'
 import { contacto, textos, type Idioma } from '@/lib/contenido'
+import { Certificados } from './Certificados'
 import { Clip } from './Clip'
+import { CodigoBarras } from './CodigoBarras'
 import { CotizadorOrden } from './CotizadorOrden'
 import { Expedientes } from './Expedientes'
-import { maquina, titular } from './fuentes'
+import { Herramientas } from './Herramientas'
+import { Historial } from './Historial'
+import { Procedimiento } from './Procedimiento'
+import { maquina, manuscrita, titular } from './fuentes'
 import s from './expediente.module.css'
 
 export function PaginaExpediente({ idioma, ruta }: { idioma: Idioma; ruta: string }) {
   const t = textos[idioma]
+  const te = t.expediente
   const otro = idioma === 'es' ? 'en' : 'es'
 
   return (
-    <div className={`${s.pagina} ${titular.variable} ${maquina.variable}`}>
+    <div className={`${s.pagina} ${titular.variable} ${maquina.variable} ${manuscrita.variable}`}>
       <header className={s.cabecera}>
         <a href="#perfil" className={s.marca}>
           M. ARCANI · {idioma === 'es' ? 'ING. DE SISTEMAS' : 'SYSTEMS ENG.'}
@@ -20,6 +26,7 @@ export function PaginaExpediente({ idioma, ruta }: { idioma: Idioma; ruta: strin
         <nav aria-label={idioma === 'es' ? 'Principal' : 'Main'} className={s.nav}>
           <a href="#servicios">{t.nav.servicios}</a>
           <a href="#proyectos">{t.nav.proyectos}</a>
+          <a href="#historial">{t.trayectoria.titulo}</a>
           <a href={`/${otro}${ruta}`} hrefLang={otro} lang={otro}>
             {t.nav.otroIdioma}
           </a>
@@ -40,7 +47,9 @@ export function PaginaExpediente({ idioma, ruta }: { idioma: Idioma; ruta: strin
               </div>
             </div>
             <div className={s.fichaCuerpo}>
-              <p className={s.membrete}>{t.perfil.ficha.titulo}</p>
+              <p className={`${s.membrete} ${s.escribe}`} style={{ ['--letras' as string]: t.perfil.ficha.titulo.length }}>
+                {t.perfil.ficha.titulo}
+              </p>
               <div>
                 <p className={s.campoEtiqueta}>{idioma === 'es' ? 'Nombre' : 'Name'}</p>
                 <h1 className={s.nombre}>{t.perfil.nombre}</h1>
@@ -66,18 +75,31 @@ export function PaginaExpediente({ idioma, ruta }: { idioma: Idioma; ruta: strin
                 </a>
               </div>
             </div>
+            <div className={s.fichaPie}>
+              <div className={s.registro}>
+                <CodigoBarras className={s.barras} />
+                <span>{te.codigo}</span>
+                <span>{te.actualizado}</span>
+              </div>
+              <div className={s.firmaBloque}>
+                <span className={s.rubrica} aria-hidden="true">
+                  M. Arcani
+                </span>
+                <span className={s.firmaLinea}>{te.firma}</span>
+              </div>
+            </div>
           </article>
         </section>
 
         <section id="servicios" className={s.seccion} aria-labelledby="titulo-servicios">
           <h2 id="titulo-servicios" className={s.titulo}>
-            {t.servicios.titulo}
+            <span className={s.parrafo}>§2</span> {t.servicios.titulo}
           </h2>
           <ol className={s.servicios}>
             {t.servicios.items.map((sv, i) => (
               <Revelar key={sv.id} como="li" retraso={i * 90}>
                 <a href="#cotizar" className={s.servicio}>
-                  <span className={s.servicioNum}>§{i + 1}</span>
+                  <span className={s.servicioNum}>2.{i + 1}</span>
                   <span className={s.servicioTitulo}>{sv.titulo}</span>
                   <span className={s.puntos} aria-hidden="true" />
                   <span className={s.servicioDesc}>{sv.desc}</span>
@@ -87,12 +109,18 @@ export function PaginaExpediente({ idioma, ruta }: { idioma: Idioma; ruta: strin
           </ol>
         </section>
 
-        <Expedientes idioma={idioma} />
-
-        <CotizadorOrden idioma={idioma} />
+        <Expedientes idioma={idioma} numero={3} />
+        <Historial idioma={idioma} numero={4} />
+        <Herramientas idioma={idioma} numero={5} />
+        <Certificados idioma={idioma} numero={6} />
+        <Procedimiento idioma={idioma} numero={7} />
+        <CotizadorOrden idioma={idioma} numero={8} />
       </main>
 
       <footer className={s.pie}>
+        <Revelar className={s.pieSello}>
+          <span className={s.sello}>{te.fin}</span>
+        </Revelar>
         <p>
           © {new Date().getFullYear()} {t.pie.derechos}
         </p>
