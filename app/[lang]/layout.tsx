@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { esIdioma, idiomas, textos } from '@/lib/contenido'
 import '../globals.css'
 
-const sitio = process.env.NEXT_PUBLIC_SITIO ?? 'https://portafolio-arcani.vercel.app'
+const sitio = process.env.NEXT_PUBLIC_SITIO ?? 'https://portafolio-expediente.vercel.app'
 
 export const dynamicParams = false
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   }
 }
 
-export const viewport: Viewport = { themeColor: '#09090B' }
+export const viewport: Viewport = { themeColor: '#ECEBE6' }
 
 export default async function LayoutIdioma({ children, params }: { children: ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params
