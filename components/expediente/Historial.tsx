@@ -11,7 +11,7 @@ export function Historial({ idioma, numero }: { idioma: Idioma; numero: number }
       </h2>
       <ol className={`${s.hoja} ${s.historial}`}>
         {t.items.map((h, i) => (
-          <Revelar key={h.titulo} como="li" retraso={i * 70} className={s.hito}>
+          <Revelar key={`${h.fecha}-${h.lugar}`} como="li" retraso={i * 70} className={s.hito}>
             <span className={s.hitoFecha}>{h.fecha}</span>
             <span className={s.hitoMarca} aria-hidden="true" />
             <div className={s.hitoCuerpo}>
